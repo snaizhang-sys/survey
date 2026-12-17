@@ -1,0 +1,2392 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHANEL N°19 系列 — 命定香氛探索</title>
+  <!-- 引入 Google Fonts 提升精品襯線與現代無襯線字體質感 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. 設計系統與全域變數 (Chanel N°19 Haute Parfumerie Palette)
+       ========================================================================== */
+    :root {
+      --bg-pure: #ffffff;
+      --bg-subtle: #fafafa;
+      --bg-card: #ffffff;
+      --ink-black: #111111;
+      --ink-charcoal: #333333;
+      --ink-muted: #767676;
+      --border-hairline: #e5e5e5;
+      --border-dark: #111111;
+
+      /* N°19 三款代表性香液色彩 */
+      --n19-edt: #b8d88a;         /* 淡香水：嫩草清綠 */
+      --n19-edt-light: #e2f1cb;
+      --n19-poudre: #d2dc9b;      /* 輕盈迴旋版：粉霧柔綠 */
+      --n19-poudre-light: #eef2d4;
+      --n19-edp: #c5d168;         /* 香水：濃郁鳶尾青金 */
+      --n19-edp-light: #e9efa8;
+
+      --accent-green: #7c9a54;
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-serif: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+
+      --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-pure);
+      color: var(--ink-black);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       2. 背景微光粒子與晨露光影層
+       ========================================================================== */
+    #ambient-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.65;
+    }
+
+    /* ==========================================================================
+       3. 頂部精品導覽列 (仿 Chanel 官網極簡線條)
+       ========================================================================== */
+    .brand-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-left, .header-right {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .header-right {
+      justify-content: flex-end;
+    }
+
+    .brand-logo {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 22px;
+      letter-spacing: 0.28em;
+      color: var(--ink-black);
+      text-decoration: none;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .bag-btn {
+      position: relative;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-black);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      padding: 6px 8px;
+      transition: opacity 0.25s ease;
+    }
+
+    .bag-btn:hover {
+      opacity: 0.65;
+    }
+
+    .bag-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--ink-black);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 500;
+      padding: 0 4px;
+      transition: transform 0.3s var(--transition-smooth);
+    }
+
+    .bag-count.bump {
+      transform: scale(1.3);
+    }
+
+    /* 次標列 */
+    .sub-bar {
+      position: relative;
+      z-index: 10;
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--ink-charcoal);
+      background: var(--bg-pure);
+    }
+
+    /* ==========================================================================
+       4. 主容器與畫面轉場系統
+       ========================================================================== */
+    .app-container {
+      position: relative;
+      z-index: 5;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      min-height: calc(100vh - 96px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s var(--transition-smooth), transform 0.55s var(--transition-smooth);
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .screen.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       5. 歡迎畫面 (Welcome Screen)
+       ========================================================================== */
+    .welcome-card {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 24px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.9);
+      position: relative;
+    }
+
+    .welcome-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid #f0f0f0;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent-green);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 400;
+      line-height: 1.28;
+      letter-spacing: 0.04em;
+      color: var(--ink-black);
+      margin-bottom: 16px;
+    }
+
+    .hero-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(16px, 2.2vw, 20px);
+      color: var(--ink-charcoal);
+      margin-bottom: 24px;
+    }
+
+    .divider-line {
+      width: 48px;
+      height: 1px;
+      background: var(--ink-black);
+      margin: 0 auto 24px;
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      max-width: 540px;
+      margin: 0 auto 36px;
+      line-height: 1.85;
+      letter-spacing: 0.03em;
+    }
+
+    /* 三款微型預覽展示列 */
+    .trio-preview {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: clamp(20px, 5vw, 48px);
+      margin-bottom: 36px;
+      padding: 12px 0;
+    }
+
+    .trio-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.35s var(--transition-smooth);
+    }
+
+    .trio-item:hover {
+      transform: translateY(-4px);
+    }
+
+    .trio-label {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+    }
+
+    /* 精品按鈕規範 */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--ink-black);
+      color: #ffffff;
+      border: 1px solid var(--ink-black);
+      padding: 15px 38px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s var(--transition-smooth);
+      border-radius: 2px;
+    }
+
+    .btn-primary:hover {
+      background: #ffffff;
+      color: var(--ink-black);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--ink-black);
+      border: 1px solid var(--border-dark);
+      padding: 13px 28px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s var(--transition-smooth);
+      border-radius: 2px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--ink-black);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       6. 調香問答畫面 (Quiz Screen & 虛擬調香瓶)
+       ========================================================================== */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 36px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border-hairline);
+      padding: 36px;
+    }
+
+    /* 左側：虛擬調香瓶儀表 */
+    .alchemist-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      border-right: 1px solid var(--border-hairline);
+      text-align: center;
+    }
+
+    .alchemist-title {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    /* 虛擬調香瓶容器 */
+    .mixing-flacon-wrap {
+      position: relative;
+      width: 110px;
+      height: 175px;
+      margin-bottom: 16px;
+    }
+
+    .flacon-cap {
+      width: 44px;
+      height: 24px;
+      margin: 0 auto;
+      border: 1px solid #bdbdbd;
+      background: linear-gradient(135deg, #ffffff 0%, #e8e8e8 50%, #ffffff 100%);
+      border-radius: 2px 2px 0 0;
+      position: relative;
+    }
+
+    .flacon-neck {
+      width: 24px;
+      height: 10px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, #d8d8d8, #f7f7f7, #cfcfcf);
+      border-left: 1px solid #bdbdbd;
+      border-right: 1px solid #bdbdbd;
+    }
+
+    .flacon-body {
+      position: relative;
+      width: 96px;
+      height: 132px;
+      margin: 0 auto;
+      border: 1.5px solid #c5c5c5;
+      border-radius: 6px;
+      background: rgba(250, 250, 250, 0.7);
+      box-shadow: inset 0 0 12px rgba(0,0,0,0.04), 0 8px 20px rgba(0,0,0,0.05);
+      overflow: hidden;
+    }
+
+    /* 香液填充動畫層 */
+    .flacon-liquid {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(180deg, var(--n19-edt-light) 0%, var(--n19-edt) 100%);
+      transition: height 0.85s var(--transition-smooth), background 0.85s ease;
+    }
+
+    .flacon-liquid::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 50%;
+    }
+
+    /* 瓶身中央經典白底黑字小標籤 */
+    .flacon-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      padding: 8px 4px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #111;
+      text-align: center;
+      z-index: 3;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .flacon-label span {
+      display: block;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #111;
+    }
+
+    .flacon-label small {
+      display: block;
+      font-size: 6px;
+      letter-spacing: 0.15em;
+      margin-top: 2px;
+      color: #444;
+    }
+
+    /* 氣泡粒子 */
+    .bubble {
+      position: absolute;
+      bottom: 6px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: riseBubble 1.4s ease-in forwards;
+    }
+
+    @keyframes riseBubble {
+      0% {
+        transform: translateY(0) scale(0.6);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-105px) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .progress-readout {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--ink-black);
+      margin-bottom: 4px;
+    }
+
+    .progress-note {
+      font-size: 11px;
+      color: var(--ink-muted);
+      min-height: 18px;
+    }
+
+    /* 右側：題目與選項 */
+    .question-panel {
+      padding: 8px 12px;
+    }
+
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .step-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--accent-green);
+      text-transform: uppercase;
+    }
+
+    .step-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .step-dot {
+      width: 22px;
+      height: 2px;
+      background: var(--border-hairline);
+      transition: background 0.35s ease;
+    }
+
+    .step-dot.active {
+      background: var(--ink-black);
+    }
+
+    .question-title {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 400;
+      color: var(--ink-black);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .question-subtitle {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 26px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .option-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid var(--border-hairline);
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: all 0.3s var(--transition-smooth);
+      border-radius: 2px;
+    }
+
+    .option-card:hover {
+      border-color: var(--ink-black);
+      background: #fcfcfc;
+      transform: translateX(4px);
+    }
+
+    .option-card.selected {
+      border-color: var(--ink-black);
+      background: #f7f9f4;
+    }
+
+    .option-swatch {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: var(--ink-black);
+      transition: transform 0.3s ease;
+    }
+
+    .option-card:hover .option-swatch {
+      transform: scale(1.08);
+    }
+
+    .option-content {
+      flex: 1;
+    }
+
+    .option-heading {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-black);
+      margin-bottom: 3px;
+      letter-spacing: 0.03em;
+    }
+
+    .option-desc {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .option-arrow {
+      font-size: 14px;
+      color: var(--ink-muted);
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .option-card:hover .option-arrow {
+      transform: translateX(4px);
+      color: var(--ink-black);
+    }
+
+    /* ==========================================================================
+       7. 萃取過場畫面 (Distilling / Brewing Transition)
+       ========================================================================== */
+    .distilling-box {
+      text-align: center;
+      padding: 72px 24px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .pulse-ring {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 28px;
+      border: 1px solid var(--ink-black);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: breatheRing 2s infinite ease-in-out;
+    }
+
+    .pulse-ring::after {
+      content: "N°19";
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+    }
+
+    @keyframes breatheRing {
+      0%, 100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(184, 216, 138, 0.5);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 18px rgba(184, 216, 138, 0);
+      }
+    }
+
+    .distilling-text {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .distilling-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.12em;
+    }
+
+    /* ==========================================================================
+       8. 結果揭曉畫面 (Result Screen)
+       ========================================================================== */
+    .result-wrapper {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border-hairline);
+      padding: 36px;
+    }
+
+    .result-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    /* 瓶身展示舞台與試香噴霧 */
+    .bottle-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px 24px;
+      background: radial-gradient(circle at center, #f6f8f2 0%, #ffffff 72%);
+      border: 1px solid #f0f0f0;
+      overflow: hidden;
+      min-height: 360px;
+    }
+
+    #mist-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .bottle-svg-holder {
+      position: relative;
+      z-index: 2;
+      transition: transform 0.5s var(--transition-smooth);
+      filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.09));
+    }
+
+    .bottle-svg-holder.spraying {
+      transform: scale(0.98) translateY(2px);
+    }
+
+    .spray-trigger-btn {
+      position: relative;
+      z-index: 5;
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid var(--ink-black);
+      color: var(--ink-black);
+      padding: 9px 18px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .spray-trigger-btn:hover {
+      background: var(--ink-black);
+      color: #ffffff;
+    }
+
+    /* 香氛詳細解析區 */
+    .result-details {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .series-tag {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .perfume-name {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3.5vw, 36px);
+      font-weight: 400;
+      color: var(--ink-black);
+      line-height: 1.25;
+    }
+
+    .perfume-en {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      margin-top: -8px;
+    }
+
+    .perfume-price {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-black);
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .persona-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f4f7ef;
+      border: 1px solid #dce5ce;
+      color: #485d2d;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      padding: 5px 12px;
+    }
+
+    .perfume-analysis {
+      font-size: 13.5px;
+      color: var(--ink-charcoal);
+      line-height: 1.85;
+    }
+
+    /* 香調金字塔三層卡片 */
+    .notes-pyramid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 4px;
+      padding: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      transition: box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+
+    .notes-pyramid.highlight {
+      border-color: var(--accent-green);
+      box-shadow: 0 4px 16px rgba(124, 154, 84, 0.16);
+    }
+
+    .note-tier {
+      text-align: center;
+      padding: 4px 6px;
+    }
+
+    .note-tier:not(:last-child) {
+      border-right: 1px solid var(--border-hairline);
+    }
+
+    .note-tier-label {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--accent-green);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .note-tier-value {
+      font-size: 12px;
+      color: var(--ink-black);
+      font-weight: 500;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    /* ==========================================================================
+       9. N°19 全系列三款對照切換檢視
+       ========================================================================== */
+    .collection-compare {
+      margin-top: 44px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .compare-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .compare-header h3 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+    }
+
+    .compare-header p {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .compare-card {
+      border: 1px solid var(--border-hairline);
+      padding: 20px 16px;
+      text-align: center;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.3s var(--transition-smooth);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .compare-card:hover {
+      border-color: #999;
+      transform: translateY(-3px);
+    }
+
+    .compare-card.active-card {
+      border: 1.5px solid var(--ink-black);
+      background: #fafcf8;
+    }
+
+    .match-ribbon {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      padding: 3px 7px;
+      background: var(--ink-black);
+      color: #ffffff;
+      display: none;
+    }
+
+    .compare-card.best-match .match-ribbon {
+      display: inline-block;
+    }
+
+    .compare-card-title {
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 12px;
+      color: var(--ink-black);
+    }
+
+    .compare-card-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin: 4px 0 8px;
+    }
+
+    .compare-card-price {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    /* ==========================================================================
+       10. 精品互動提示訊息框 (Toast Notification - 取代 alert) & 購物袋抽屜
+       ========================================================================== */
+    .luxury-toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      background: var(--ink-black);
+      color: #ffffff;
+      padding: 14px 26px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.38s var(--transition-smooth);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .luxury-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 虛擬購物袋側邊抽屜 */
+    .bag-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .bag-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .bag-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(380px, 92vw);
+      height: 100vh;
+      background: #ffffff;
+      z-index: 100;
+      transform: translateX(100%);
+      transition: transform 0.4s var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    .bag-drawer.open {
+      transform: translateX(0);
+    }
+
+    .bag-drawer-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .bag-drawer-header h4 {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      font-weight: 600;
+    }
+
+    .close-drawer {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--ink-black);
+      padding: 4px 8px;
+    }
+
+    .bag-items-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+    }
+
+    .bag-empty {
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 12px;
+      margin-top: 60px;
+      letter-spacing: 0.08em;
+    }
+
+    .bag-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .bag-item-info {
+      flex: 1;
+    }
+
+    .bag-item-name {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .bag-item-meta {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .remove-item-btn {
+      background: none;
+      border: none;
+      font-size: 11px;
+      color: var(--ink-muted);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .bag-drawer-footer {
+      padding: 20px 24px;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+    }
+
+    /* ==========================================================================
+       10.5 精品客戶聯繫與試香預約表單 (GAS 串接表單)
+       ========================================================================== */
+    .booking-form-section {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .booking-form-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--ink-black);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--ink-charcoal);
+      margin-bottom: 5px;
+    }
+
+    .form-label span.req {
+      color: var(--accent-green);
+      margin-left: 2px;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ink-black);
+      background: #ffffff;
+      border: 1px solid var(--border-hairline);
+      border-radius: 2px;
+      transition: border-color 0.25s ease;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--ink-black);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 62px;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .bag-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+    }
+
+    /* ==========================================================================
+       11. 響應式設計 (Responsive Breakpoints)
+       ========================================================================== */
+    @media (max-width: 860px) {
+      .quiz-layout {
+        grid-template-columns: 1fr;
+        padding: 24px 18px;
+        gap: 24px;
+      }
+
+      .alchemist-panel {
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+        padding: 12px 12px 20px;
+        flex-direction: row;
+        gap: 24px;
+        text-align: left;
+      }
+
+      .mixing-flacon-wrap {
+        width: 84px;
+        height: 134px;
+        margin-bottom: 0;
+        transform: scale(0.82);
+        transform-origin: center;
+      }
+
+      .result-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .bottle-stage {
+        min-height: 300px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .brand-header {
+        padding: 12px 16px;
+      }
+
+      .header-left span {
+        display: none;
+      }
+
+      .brand-logo {
+        font-size: 18px;
+        letter-spacing: 0.24em;
+      }
+
+      .sub-bar {
+        padding: 8px 16px;
+        font-size: 10px;
+      }
+
+      .app-container {
+        padding: 16px 14px 48px;
+      }
+
+      .welcome-card {
+        padding: 28px 16px;
+      }
+
+      .result-wrapper {
+        padding: 24px 16px;
+      }
+
+      .notes-pyramid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .note-tier:not(:last-child) {
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+        padding-bottom: 8px;
+      }
+
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .action-row .btn-primary,
+      .action-row .btn-secondary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 背景晨露微光粒子畫布 -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- 頂部精品導覽列 -->
+  <header class="brand-header">
+    <div class="header-left">
+      <span>HAUTE PARFUMERIE</span>
+    </div>
+    <a class="brand-logo" id="logo-home-btn" title="返回 N°19 首頁">CHANEL</a>
+    <div class="header-right">
+      <button class="bag-btn" id="open-bag-btn" aria-label="開啟虛擬購物袋">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 7h12l1 13H5L6 7z"/>
+          <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+        </svg>
+        <span>購物袋</span>
+        <span class="bag-count" id="bag-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 次導覽資訊列 -->
+  <div class="sub-bar">
+    <span>香奈兒 N°19 系列・專屬調香諮詢</span>
+    <span>3 款經典香氛</span>
+  </div>
+
+  <!-- 主互動舞台 -->
+  <main class="app-container">
+
+    <!-- ====================================================================
+         畫面一：歡迎與 N°19 品牌故事
+         ==================================================================== -->
+    <section id="screen-welcome" class="screen active visible">
+      <div class="welcome-card">
+        <p class="eyebrow">CHANEL N°19 COLLECTION</p>
+        <h1 class="hero-title">命定香氛探索之旅</h1>
+        <p class="hero-quote">「無可取代，從與眾不同開始。」</p>
+        <div class="divider-line"></div>
+        <p class="hero-desc">
+          誕生於嘉柏麗・香奈兒女士 8 月 19 日生日的傳奇之作——N°19，以大膽鮮明的白松香綠意交織高貴格拉斯鳶尾花，打破傳統花香框架。透過四道調香師感官提問，為您尋覓最契合靈魂氣場的 N°19 專屬香氛。
+        </p>
+
+        <!-- 純 SVG 繪製三款 N°19 瓶身縮圖預覽 -->
+        <div class="trio-preview" id="welcome-trio"></div>
+
+        <button class="btn-primary" id="start-quiz-btn">
+          <span>開始探索命定香氛</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         畫面二：四題情境式調香問答
+         ==================================================================== -->
+    <section id="screen-quiz" class="screen">
+      <div class="quiz-layout">
+        <!-- 左側：即時虛擬調香瓶 -->
+        <aside class="alchemist-panel">
+          <div>
+            <div class="alchemist-title">虛擬調香萃取瓶</div>
+            <div class="mixing-flacon-wrap" id="mixing-flacon">
+              <div class="flacon-cap"></div>
+              <div class="flacon-neck"></div>
+              <div class="flacon-body" id="flacon-body">
+                <div class="flacon-liquid" id="flacon-liquid"></div>
+                <div class="flacon-label">
+                  <span>N°19</span>
+                  <small>CHANEL</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="progress-readout" id="progress-percent">0%</div>
+            <div class="progress-note" id="progress-note">等待注入第一道香調...</div>
+          </div>
+        </aside>
+
+        <!-- 右側：情境題目與選項卡片 -->
+        <div class="question-panel">
+          <div class="step-indicator">
+            <span class="step-tag" id="step-label">QUESTION 01 / 04</span>
+            <div class="step-dots" id="step-dots">
+              <span class="step-dot active"></span>
+              <span class="step-dot"></span>
+              <span class="step-dot"></span>
+              <span class="step-dot"></span>
+            </div>
+          </div>
+
+          <h2 class="question-title" id="question-title"></h2>
+          <p class="question-subtitle" id="question-subtitle"></p>
+
+          <div class="options-list" id="options-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         畫面三：儀式感萃取過場動畫
+         ==================================================================== -->
+    <section id="screen-distilling" class="screen">
+      <div class="distilling-box">
+        <div class="pulse-ring"></div>
+        <h2 class="distilling-text">正在為您萃取專屬香調...</h2>
+        <p class="distilling-sub">揉合白松香、格拉斯鳶尾花與木質尾韻</p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         畫面四：命定香氛揭曉與全系列對照
+         ==================================================================== -->
+    <section id="screen-result" class="screen">
+      <div class="result-wrapper">
+        <div class="result-header">
+          <p class="eyebrow" id="result-eyebrow">YOUR SIGNATURE N°19 FRAGRANCE</p>
+          <h2 class="hero-title" style="margin-bottom: 6px;">您的命定香氛專屬處方</h2>
+        </div>
+
+        <div class="result-grid">
+          <!-- 左側：精緻瓶身與試香噴霧互動 -->
+          <div class="bottle-stage">
+            <canvas id="mist-canvas"></canvas>
+            <div class="bottle-svg-holder" id="result-bottle-holder"></div>
+            <button class="spray-trigger-btn" id="spray-btn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 3v3M8 5l2 2M16 5l-2 2M7 11h10v10H7zM10 8h4v3h-4z"/>
+              </svg>
+              <span>試香噴霧・感受香調</span>
+            </button>
+          </div>
+
+          <!-- 右側：商品資訊、性格解析與三層香調 -->
+          <div class="result-details">
+            <span class="series-tag">香奈兒 N°19 系列</span>
+            <h3 class="perfume-name" id="res-name"></h3>
+            <p class="perfume-en" id="res-en"></p>
+            <div class="perfume-price" id="res-price"></div>
+
+            <span class="persona-badge" id="res-persona"></span>
+            <p class="perfume-analysis" id="res-analysis"></p>
+
+            <!-- 前調 / 中調 / 基調 -->
+            <div class="notes-pyramid" id="notes-pyramid">
+              <div class="note-tier">
+                <div class="note-tier-label">前調 TOP</div>
+                <div class="note-tier-value" id="note-top"></div>
+              </div>
+              <div class="note-tier">
+                <div class="note-tier-label">中調 HEART</div>
+                <div class="note-tier-value" id="note-heart"></div>
+              </div>
+              <div class="note-tier">
+                <div class="note-tier-label">基調 BASE</div>
+                <div class="note-tier-value" id="note-base"></div>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button class="btn-primary" id="add-to-bag-btn" type="button">
+                <span>新增到購物袋</span>
+              </button>
+              <button class="btn-secondary" id="retake-quiz-btn" type="button">
+                <span>重新測驗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- N°19 全系列三款對照切換檢視 -->
+        <div class="collection-compare">
+          <div class="compare-header">
+            <h3>探索香奈兒 N°19 全系列</h3>
+            <p>點擊下方任一款香氛，自由切換檢視瓶身細節與香調層次</p>
+          </div>
+          <div class="compare-grid" id="compare-grid"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 精品互動訊息提示框 (取代 alert) -->
+  <div class="luxury-toast" id="luxury-toast" role="status" aria-live="polite"></div>
+
+  <!-- 虛擬購物袋側邊抽屜 -->
+  <div class="bag-backdrop" id="bag-backdrop"></div>
+  <aside class="bag-drawer" id="bag-drawer" aria-label="虛擬購物袋">
+    <div class="bag-drawer-header">
+      <h4>CHANEL 虛擬購物袋</h4>
+      <button class="close-drawer" id="close-bag-btn" aria-label="關閉購物袋">×</button>
+    </div>
+    <div class="bag-items-list" id="bag-items-list">
+      <div class="bag-empty">您的購物袋目前尚無香氛作品</div>
+    </div>
+    <div class="bag-drawer-footer">
+      <div class="bag-total-row">
+        <span>預估總金額</span>
+        <span id="bag-total-price">NT$ 0</span>
+      </div>
+
+      <!-- 客戶聯繫與試香禮遇表單（寫入 Google 試算表） -->
+      <form id="concierge-booking-form" class="booking-form-section">
+        <div class="booking-form-title">留下聯繫方式・專屬香氛顧問禮遇</div>
+
+        <div class="form-group">
+          <label class="form-label" for="guest-name">貴賓姓名<span class="req">*</span></label>
+          <input type="text" id="guest-name" name="name" class="form-input" placeholder="請輸入您的稱呼（例：林小姐）" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="guest-phone">聯絡電話<span class="req">*</span></label>
+          <input type="tel" id="guest-phone" name="phone" class="form-input" placeholder="0912-345-678" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="guest-email">電子信箱</label>
+          <input type="email" id="guest-email" name="email" class="form-input" placeholder="name@example.com（選填）" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="guest-boutique">希望體驗專櫃 / 備註</label>
+          <input type="text" id="guest-boutique" name="note" class="form-input" placeholder="例：台北 101 精品店 / 週末午後方便聯繫" />
+        </div>
+
+        <button class="btn-primary" style="width: 100%; margin-top: 6px;" id="checkout-demo-btn" type="submit">
+          <span id="submit-btn-text">送出預約與購物袋清單</span>
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <script>
+    /**
+     * ==========================================================================
+     * Google Apps Script (GAS) Web App 部署網址設定
+     * 請將下方網址替換為您部署 GAS 後取得的「網頁應用程式網址 (/exec)」
+     * ==========================================================================
+     */
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwX_FRHl87jAlI-BcfSlQLbOgOhjDjA1ftqz12AdyDGpRSAgV4rqGr5PMeCzQmmn_so/exec';
+
+    /**
+     * ==========================================================================
+     * 香奈兒 N°19 系列 — 命定香氛探索核心資料與互動引擎
+     * ==========================================================================
+     */
+
+    // 1. 三款核心商品資料庫 (嚴格依據圖片商品資訊與香調設定)
+    const PERFUMES = {
+      edt: {
+        id: 'edt',
+        name: '香奈兒 N°19 淡香水',
+        shortName: 'N°19 淡香水',
+        enName: 'N°19 EAU DE TOILETTE',
+        price: 5680,
+        priceFormatted: 'NT$ 5,680',
+        liquidColor: '#b8d88a',
+        liquidGradient: 'linear-gradient(180deg, #dff0c5 0%, #b5d784 100%)',
+        persona: '清脆率性・晨露般的純粹透明感',
+        analysis:
+          '你擁有不被世俗框架定義的自在靈魂，偏好純粹、俐落且毫不造作的生活美學。「香奈兒 N°19 淡香水」以修長透明瓶身盛裝嫩草綠香液，透過白松香與橙花油的清脆綠意，交織格拉斯鳶尾花與岩蘭草，宛如清晨走過帶露草地的微風，在日常通勤與漫步間散發無拘無束的清新氣質。',
+        notes: {
+          top: '白松香、橙花油',
+          heart: '格拉斯鳶尾花、水仙',
+          base: '岩蘭草、橡木苔'
+        }
+      },
+      poudre: {
+        id: 'poudre',
+        name: '香奈兒 N°19 香水輕盈迴旋版',
+        shortName: 'N°19 香水輕盈迴旋版',
+        enName: 'N°19 POUDRÉ EAU DE PARFUM',
+        price: 6900,
+        priceFormatted: 'NT$ 6,900',
+        liquidColor: '#d2dc9b',
+        liquidGradient: 'linear-gradient(180deg, #eef3d3 0%, #cfd995 100%)',
+        persona: '柔霧知性・絲絨般的親膚溫柔感',
+        analysis:
+          '你的魅力內斂而富有詩意，在溫柔細膩的外表下藏著獨立清晰的自我主張。「香奈兒 N°19 香水輕盈迴旋版」以銀色透明方形瓶蓋與銀框標籤映襯粉嫩黃綠香液，將經典綠意花香揉合白麝香與東加豆，猶如為肌膚披上一層柔霧絲絨，最適合藝文午後與親密約會時刻。',
+        notes: {
+          top: '白松香、橙花',
+          heart: '鳶尾花、茉莉',
+          base: '白麝香、東加豆、岩蘭草'
+        }
+      },
+      edp: {
+        id: 'edp',
+        name: '香奈兒 N°19 香水',
+        shortName: 'N°19 香水',
+        enName: 'N°19 EAU DE PARFUM',
+        price: 6900,
+        priceFormatted: 'NT$ 6,900',
+        liquidColor: '#c5d168',
+        liquidGradient: 'linear-gradient(180deg, #e7ee9f 0%, #c1ce5c 100%)',
+        persona: '大膽優雅・立體深邃的經典氣場',
+        analysis:
+          '你具備從容自信的領袖氣度與鮮明美學品味，舉手投足皆自帶焦點。「香奈兒 N°19 香水」以厚底水晶切割方瓶搭配經典白底黑字標籤，盛裝濃郁青綠金色香液；格拉斯五月玫瑰的豐盈花香與白松香、鳶尾花深邃交融，在晚宴與重要場合留下過目難忘的奢華餘韻。',
+        notes: {
+          top: '白松香、佛手柑',
+          heart: '格拉斯五月玫瑰、鳶尾花',
+          base: '岩蘭草、檀香木'
+        }
+      }
+    };
+
+    // 2. 四道情境式調香問題
+    const QUESTIONS = [
+      {
+        step: 'QUESTION 01 / 04',
+        title: '【晨光意象】哪一幅自然光影最能觸動你的感官？',
+        subtitle: '調香師將依據你偏好的光影與空氣濕度，決定前調的綠意濃度。',
+        options: [
+          {
+            key: 'A',
+            target: 'edt',
+            swatchBg: '#e2f1cb',
+            heading: '清晨帶露水的草地與白花',
+            desc: '微涼空氣中散發剛修剪過的青草與橙花清香，純淨透亮。',
+            brewNote: '已注入清脆白松香與晨露橙花油...'
+          },
+          {
+            key: 'B',
+            target: 'poudre',
+            swatchBg: '#eef2d4',
+            heading: '午後陽光灑落的絲絨窗簾',
+            desc: '柔焦暖陽穿透薄紗，空氣中漂浮著細膩粉感與靜謐氣息。',
+            brewNote: '已融入柔霧鳶尾花與絲絨白麝香...'
+          },
+          {
+            key: 'C',
+            target: 'edp',
+            swatchBg: '#e9efa8',
+            heading: '靜謐花園中盛開的玫瑰與木質',
+            desc: '飽滿花瓣在陽光下綻放，交織沉穩大地與珍稀木質深度。',
+            brewNote: '已萃取格拉斯五月玫瑰與深邃岩蘭草...'
+          }
+        ]
+      },
+      {
+        step: 'QUESTION 02 / 04',
+        title: '【穿搭質感】日常中哪種造型讓你感到最自在且充滿力量？',
+        subtitle: '香氣如同隱形的高級訂製服，與你的衣著輪廓相互呼應。',
+        options: [
+          {
+            key: 'A',
+            target: 'edt',
+            swatchBg: '#e2f1cb',
+            heading: '剪裁俐落的白襯衫與丹寧',
+            desc: '乾淨修長的線條感，不費力的法式隨性與現代摩登。',
+            brewNote: '正在平衡俐落清新的水仙綠意層次...'
+          },
+          {
+            key: 'B',
+            target: 'poudre',
+            swatchBg: '#eef2d4',
+            heading: '柔軟羊絨針織與米白長裙',
+            desc: '觸感溫潤親膚，散發柔和卻不失品味的知性氣質。',
+            brewNote: '正在調和東加豆與粉感鳶尾的包覆度...'
+          },
+          {
+            key: 'C',
+            target: 'edp',
+            swatchBg: '#e9efa8',
+            heading: '經典黑色小禮服或挺版西裝外套',
+            desc: '結構分明且極具存在感，展現無可取代的經典優雅。',
+            brewNote: '正在提升花香與木質基底的立體厚度...'
+          }
+        ]
+      },
+      {
+        step: 'QUESTION 03 / 04',
+        title: '【理想場景】你最希望這款香氛陪伴你度過哪種時刻？',
+        subtitle: '不同場合的光線與節奏，將決定香氣擴散的韻律。',
+        options: [
+          {
+            key: 'A',
+            target: 'edt',
+            swatchBg: '#e2f1cb',
+            heading: '專注高效的日常工作與城市漫步',
+            desc: '為思緒帶來清晰靈感，全天候保持清爽提振的節奏。',
+            brewNote: '正在校準日間持久清透的擴香節奏...'
+          },
+          {
+            key: 'B',
+            target: 'poudre',
+            swatchBg: '#eef2d4',
+            heading: '週末午後的咖啡館與藝廊約會',
+            desc: '在緩慢流動的時光裡，與重要的人分享細膩溫柔的氛圍。',
+            brewNote: '正在微調親膚貼合的柔焦留香曲線...'
+          },
+          {
+            key: 'C',
+            target: 'edp',
+            swatchBg: '#e9efa8',
+            heading: '夜晚微醺的派對或重要里程碑',
+            desc: '在燈光聚焦的舞台上，從容展現迷人且富有層次的魅力。',
+            brewNote: '正在凝鍊夜幕中綻放的奢華花香尾韻...'
+          }
+        ]
+      },
+      {
+        step: 'QUESTION 04 / 04',
+        title: '【留香印象】當別人靠近你時，你希望留下什麼樣的距離感？',
+        subtitle: '最後一道工序，為你的專屬香氛定調最終尾韻。',
+        options: [
+          {
+            key: 'A',
+            target: 'edt',
+            swatchBg: '#e2f1cb',
+            heading: '清爽透亮、毫無侵略性的自然微風',
+            desc: '如呼吸般自然純粹，讓人感到自在愉悅且耳目一新。',
+            brewNote: '最終純化完成：純淨透明的 N°19 處方！'
+          },
+          {
+            key: 'B',
+            target: 'poudre',
+            swatchBg: '#eef2d4',
+            heading: '貼近肌膚、令人想靠近的溫柔體香',
+            desc: '宛如第二層肌膚般自然融合，低調卻讓人忍不住想探尋。',
+            brewNote: '最終純化完成：柔霧親膚的 N°19 處方！'
+          },
+          {
+            key: 'C',
+            target: 'edp',
+            swatchBg: '#e9efa8',
+            heading: '鮮明立體、過目難忘的優雅氣場',
+            desc: '轉身離去後依然在空氣中留下一抹高貴而堅定的印記。',
+            brewNote: '最終純化完成：經典深邃的 N°19 處方！'
+          }
+        ]
+      }
+    ];
+
+    // 3. 應用程式狀態管理
+    const state = {
+      currentQuestion: 0,
+      scores: { edt: 0, poudre: 0, edp: 0 },
+      lastChoice: null,
+      bestMatchId: 'edt',
+      viewingId: 'edt',
+      bag: []
+    };
+
+    // ==========================================================================
+    // 4. 純 SVG 精品香氛瓶身繪製工廠 (精準還原圖片三款造型)
+    // ==========================================================================
+    function renderBottleSVG(type, scale = 1) {
+      if (type === 'edt') {
+        // 1. 香奈兒 N°19 淡香水：修長透明玻璃瓶身、銀白色霧面長蓋、嫩草綠香液
+        const w = Math.round(92 * scale);
+        const h = Math.round(230 * scale);
+        return `
+          <svg width="${w}" height="${h}" viewBox="0 0 92 230" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="香奈兒 N°19 淡香水瓶身">
+            <defs>
+              <linearGradient id="edtCap" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#D6D8DA"/>
+                <stop offset="28%" stop-color="#F7F8F9"/>
+                <stop offset="65%" stop-color="#E1E3E6"/>
+                <stop offset="100%" stop-color="#C4C7CA"/>
+              </linearGradient>
+              <linearGradient id="edtJuice" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#D4E8B4"/>
+                <stop offset="50%" stop-color="#B7D786"/>
+                <stop offset="100%" stop-color="#9FC46B"/>
+              </linearGradient>
+              <linearGradient id="glassEdge" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.75)"/>
+                <stop offset="15%" stop-color="rgba(255,255,255,0.1)"/>
+                <stop offset="85%" stop-color="rgba(255,255,255,0.1)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0.65)"/>
+              </linearGradient>
+            </defs>
+            <!-- 銀白色霧面長蓋 -->
+            <rect x="20" y="6" width="52" height="58" rx="2" fill="url(#edtCap)" stroke="#B8BCC0" stroke-width="1"/>
+            <line x1="20" y1="63" x2="72" y2="63" stroke="#9EA3A8" stroke-width="1"/>
+            <!-- 修長玻璃瓶身外框 -->
+            <rect x="21" y="64" width="50" height="158" rx="3" fill="#F8FAF5" stroke="#BFC4BC" stroke-width="1.2"/>
+            <!-- 嫩草綠香液 -->
+            <rect x="24" y="72" width="44" height="140" rx="1.5" fill="url(#edtJuice)"/>
+            <!-- 玻璃厚底反光 -->
+            <rect x="22" y="212" width="48" height="9" rx="1" fill="rgba(255,255,255,0.65)"/>
+            <!-- 噴管微影 -->
+            <line x1="46" y1="64" x2="46" y2="210" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+            <!-- 玻璃高光 -->
+            <rect x="21" y="64" width="50" height="158" rx="3" fill="url(#glassEdge)"/>
+            <!-- 直接印於瓶身的黑色 N°19 與 CHANEL 字樣 -->
+            <text x="46" y="108" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="600" font-size="11" letter-spacing="1.5" fill="#111111">N°19</text>
+            <text x="46" y="194" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="600" font-size="7.5" letter-spacing="1.4" fill="#111111">CHANEL</text>
+            <text x="46" y="201" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="400" font-size="4.2" letter-spacing="1.2" fill="#222222">PARIS</text>
+          </svg>
+        `;
+      }
+
+      if (type === 'poudre') {
+        // 2. 香奈兒 N°19 香水輕盈迴旋版：方正切割玻璃瓶、銀色感方形瓶蓋與銀色邊框標籤、柔霧粉嫩黃綠香液
+        const w = Math.round(146 * scale);
+        const h = Math.round(210 * scale);
+        return `
+          <svg width="${w}" height="${h}" viewBox="0 0 146 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="香奈兒 N°19 香水輕盈迴旋版瓶身">
+            <defs>
+              <linearGradient id="poudreCap" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F7F8F9"/>
+                <stop offset="45%" stop-color="#DCE0E4"/>
+                <stop offset="100%" stop-color="#EFF1F3"/>
+              </linearGradient>
+              <linearGradient id="poudreJuice" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E6ECC4"/>
+                <stop offset="55%" stop-color="#D1DC98"/>
+                <stop offset="100%" stop-color="#BCC97E"/>
+              </linearGradient>
+            </defs>
+            <!-- 銀色透明感切角方形瓶蓋 -->
+            <polygon points="44,12 102,12 107,18 107,42 102,47 44,47 39,42 39,18" fill="url(#poudreCap)" stroke="#B5BAC0" stroke-width="1.1"/>
+            <rect x="46" y="17" width="54" height="24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1"/>
+            <!-- 銀色瓶頸環 -->
+            <rect x="57" y="47" width="32" height="11" fill="#E3E6EA" stroke="#AEB3B8" stroke-width="1"/>
+            <rect x="68" y="49" width="10" height="7" fill="#FFFFFF" stroke="#999" stroke-width="0.6"/>
+            <!-- 經典方正玻璃瓶身 -->
+            <rect x="24" y="58" width="98" height="138" rx="6" fill="#F9FAF6" stroke="#BFC3BB" stroke-width="1.3"/>
+            <!-- 柔霧粉嫩黃綠色香液 -->
+            <rect x="29" y="65" width="88" height="120" rx="3" fill="url(#poudreJuice)"/>
+            <!-- 玻璃厚壁與底部折射 -->
+            <rect x="26" y="184" width="94" height="10" rx="2" fill="rgba(255,255,255,0.72)"/>
+            <line x1="32" y1="62" x2="32" y2="186" stroke="rgba(255,255,255,0.65)" stroke-width="2"/>
+            <line x1="114" y1="62" x2="114" y2="186" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+            <!-- 銀色質感方形標籤 -->
+            <rect x="46" y="88" width="54" height="68" fill="#F4F5F6" stroke="#AEB4BA" stroke-width="2.2"/>
+            <rect x="49" y="91" width="48" height="62" fill="none" stroke="#FFFFFF" stroke-width="0.8"/>
+            <text x="73" y="106" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="600" font-size="8.5" letter-spacing="1.2" fill="#6E747A">N°19</text>
+            <text x="73" y="114" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="500" font-size="5" letter-spacing="1.2" fill="#7D8389">POUDRÉ</text>
+            <text x="73" y="128" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="600" font-size="8" letter-spacing="1.3" fill="#5E646A">CHANEL</text>
+            <text x="73" y="135" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="400" font-size="4" letter-spacing="1" fill="#7D8389">PARIS</text>
+            <text x="73" y="148" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="500" font-size="4.3" letter-spacing="0.8" fill="#6E747A">EAU DE PARFUM</text>
+          </svg>
+        `;
+      }
+
+      // 3. 香奈兒 N°19 香水 (EDP)：透明水晶切角方蓋、白底黑字經典標籤、濃郁青綠金色香液
+      const w = Math.round(146 * scale);
+      const h = Math.round(210 * scale);
+      return `
+        <svg width="${w}" height="${h}" viewBox="0 0 146 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="香奈兒 N°19 香水瓶身">
+          <defs>
+            <linearGradient id="edpCap" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="50%" stop-color="#E7EAED"/>
+              <stop offset="100%" stop-color="#FFFFFF"/>
+            </linearGradient>
+            <linearGradient id="edpJuice" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#DCE68D"/>
+              <stop offset="50%" stop-color="#C5D262"/>
+              <stop offset="100%" stop-color="#B0BE4B"/>
+            </linearGradient>
+          </defs>
+          <!-- 透明水晶切角方形瓶蓋 -->
+          <polygon points="44,12 102,12 107,18 107,42 102,47 44,47 39,42 39,18" fill="url(#edpCap)" stroke="#B7BCC2" stroke-width="1.1"/>
+          <polygon points="48,17 98,17 101,21 101,38 98,42 48,42 45,38 45,21" fill="none" stroke="#C8CDD3" stroke-width="0.9"/>
+          <!-- 金銀雙色噴頭頸部 -->
+          <rect x="57" y="47" width="32" height="11" fill="#F2EFE6" stroke="#B8B3A6" stroke-width="1"/>
+          <rect x="66" y="43" width="14" height="5" fill="#D5BE7A"/>
+          <rect x="68" y="49" width="10" height="7" fill="#FFFFFF" stroke="#222" stroke-width="0.6"/>
+          <!-- 經典方形厚底玻璃瓶身 -->
+          <rect x="24" y="58" width="98" height="138" rx="6" fill="#FAFBF5" stroke="#BCC0B6" stroke-width="1.3"/>
+          <!-- 濃郁明亮青綠金色香液 -->
+          <rect x="29" y="65" width="88" height="120" rx="3" fill="url(#edpJuice)"/>
+          <!-- 玻璃厚底與側面光澤 -->
+          <rect x="26" y="184" width="94" height="10" rx="2" fill="rgba(255,255,255,0.72)"/>
+          <line x1="32" y1="62" x2="32" y2="186" stroke="rgba(255,255,255,0.7)" stroke-width="2.2"/>
+          <line x1="114" y1="62" x2="114" y2="186" stroke="rgba(255,255,255,0.55)" stroke-width="1.5"/>
+          <!-- 白底黑字經典標籤 -->
+          <rect x="46" y="88" width="54" height="68" fill="#FFFFFF" stroke="#181818" stroke-width="1.4"/>
+          <text x="73" y="107" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="600" font-size="8.5" letter-spacing="1.2" fill="#111111">N°19</text>
+          <text x="73" y="122" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="600" font-size="8.2" letter-spacing="1.3" fill="#111111">CHANEL</text>
+          <text x="73" y="129" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="400" font-size="4" letter-spacing="1" fill="#333333">PARIS</text>
+          <text x="73" y="146" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="500" font-size="4.4" letter-spacing="0.8" fill="#111111">EAU DE PARFUM</text>
+        </svg>
+      `;
+    }
+
+    // ==========================================================================
+    // 5. DOM 元素快取與轉場控制
+    // ==========================================================================
+    const screens = {
+      welcome: document.getElementById('screen-welcome'),
+      quiz: document.getElementById('screen-quiz'),
+      distilling: document.getElementById('screen-distilling'),
+      result: document.getElementById('screen-result')
+    };
+
+    function switchScreen(targetKey) {
+      Object.keys(screens).forEach((key) => {
+        const el = screens[key];
+        if (key === targetKey) {
+          el.classList.add('active');
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => el.classList.add('visible'));
+          });
+        } else {
+          el.classList.remove('visible');
+          setTimeout(() => {
+            if (!el.classList.contains('visible')) {
+              el.classList.remove('active');
+            }
+          }, 450);
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 精品提示框 (取代 alert)
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('luxury-toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    // ==========================================================================
+    // 6. 歡迎畫面初始化
+    // ==========================================================================
+    function initWelcomeTrio() {
+      const container = document.getElementById('welcome-trio');
+      const order = ['edt', 'poudre', 'edp'];
+      container.innerHTML = order
+        .map((id) => {
+          const item = PERFUMES[id];
+          return `
+            <div class="trio-item">
+              ${renderBottleSVG(id, 0.56)}
+              <span class="trio-label">${item.shortName}</span>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // ==========================================================================
+    // 7. 調香問答互動與虛擬調香瓶動畫
+    // ==========================================================================
+    function startQuiz() {
+      state.currentQuestion = 0;
+      state.scores = { edt: 0, poudre: 0, edp: 0 };
+      state.lastChoice = null;
+
+      // 重置調香瓶視覺
+      const liquid = document.getElementById('flacon-liquid');
+      liquid.style.height = '0%';
+      document.getElementById('progress-percent').textContent = '0%';
+      document.getElementById('progress-note').textContent = '等待注入第一道香調...';
+
+      renderQuestion();
+      switchScreen('quiz');
+    }
+
+    function renderQuestion() {
+      const qData = QUESTIONS[state.currentQuestion];
+      document.getElementById('step-label').textContent = qData.step;
+      document.getElementById('question-title').textContent = qData.title;
+      document.getElementById('question-subtitle').textContent = qData.subtitle;
+
+      // 更新步驟進度條
+      const dots = document.querySelectorAll('#step-dots .step-dot');
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx <= state.currentQuestion);
+      });
+
+      // 渲染選項卡片
+      const list = document.getElementById('options-list');
+      list.innerHTML = qData.options
+        .map(
+          (opt, index) => `
+          <button type="button" class="option-card" data-index="${index}">
+            <div class="option-swatch" style="background-color: ${opt.swatchBg};">${opt.key}</div>
+            <div class="option-content">
+              <div class="option-heading">${opt.heading}</div>
+              <div class="option-desc">${opt.desc}</div>
+            </div>
+            <span class="option-arrow">→</span>
+          </button>
+        `
+        )
+        .join('');
+
+      // 綁定點擊事件
+      list.querySelectorAll('.option-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-index'));
+          handleOptionSelect(qData.options[idx], btn);
+        });
+      });
+    }
+
+    function spawnFlaconBubbles() {
+      const body = document.getElementById('flacon-body');
+      for (let i = 0; i < 9; i++) {
+        const bubble = document.createElement('span');
+        bubble.className = 'bubble';
+        const size = 3 + Math.random() * 5;
+        bubble.style.width = `${size}px`;
+        bubble.style.height = `${size}px`;
+        bubble.style.left = `${12 + Math.random() * 68}px`;
+        bubble.style.animationDelay = `${Math.random() * 0.35}s`;
+        body.appendChild(bubble);
+        setTimeout(() => bubble.remove(), 1700);
+      }
+    }
+
+    let isTransitioningQuestion = false;
+
+    function handleOptionSelect(option, btnElement) {
+      if (isTransitioningQuestion) return;
+      isTransitioningQuestion = true;
+
+      btnElement.classList.add('selected');
+
+      // 計分並記錄最後選擇（用於同分時決策）
+      state.scores[option.target] += 1;
+      state.lastChoice = option.target;
+
+      // 更新調香瓶水位與色彩
+      const stepNumber = state.currentQuestion + 1;
+      const pct = stepNumber * 25;
+      const liquid = document.getElementById('flacon-liquid');
+      liquid.style.height = `${pct * 0.88}%`;
+      liquid.style.background = PERFUMES[option.target].liquidGradient;
+
+      document.getElementById('progress-percent').textContent = `${pct}%`;
+      document.getElementById('progress-note').textContent = option.brewNote;
+      spawnFlaconBubbles();
+
+      setTimeout(() => {
+        state.currentQuestion += 1;
+        isTransitioningQuestion = false;
+
+        if (state.currentQuestion < QUESTIONS.length) {
+          renderQuestion();
+        } else {
+          calculateAndRevealResult();
+        }
+      }, 620);
+    }
+
+    // ==========================================================================
+    // 8. 計算命定香氛並顯示結果與三款對照
+    // ==========================================================================
+    function calculateAndRevealResult() {
+      switchScreen('distilling');
+
+      // 找出最高分；若平手則以第 4 題（留香印象）的選擇作為最終關鍵定調
+      const entries = Object.entries(state.scores);
+      entries.sort((a, b) => b[1] - a[1]);
+
+      let winner = entries[0][0];
+      if (entries[0][1] === entries[1][1] && state.lastChoice) {
+        winner = state.lastChoice;
+      }
+
+      state.bestMatchId = winner;
+      state.viewingId = winner;
+
+      setTimeout(() => {
+        renderResultView(winner);
+        renderCompareCards();
+        switchScreen('result');
+        setTimeout(() => triggerPerfumeMist(), 450);
+      }, 1500);
+    }
+
+    function renderResultView(perfumeId) {
+      state.viewingId = perfumeId;
+      const data = PERFUMES[perfumeId];
+      const isBest = perfumeId === state.bestMatchId;
+
+      document.getElementById('result-eyebrow').textContent = isBest
+        ? 'YOUR SIGNATURE N°19 — 專屬命定推薦'
+        : 'N°19 COLLECTION — 系列香氛鑑賞';
+
+      document.getElementById('result-bottle-holder').innerHTML = renderBottleSVG(perfumeId, 1.15);
+      document.getElementById('res-name').textContent = data.name;
+      document.getElementById('res-en').textContent = data.enName;
+      document.getElementById('res-price').textContent = data.priceFormatted;
+      document.getElementById('res-persona').textContent = data.persona;
+      document.getElementById('res-analysis').textContent = data.analysis;
+
+      document.getElementById('note-top').textContent = data.notes.top;
+      document.getElementById('note-heart').textContent = data.notes.heart;
+      document.getElementById('note-base').textContent = data.notes.base;
+
+      // 同步更新下方對照卡片選中狀態
+      document.querySelectorAll('.compare-card').forEach((card) => {
+        card.classList.toggle('active-card', card.dataset.id === perfumeId);
+      });
+    }
+
+    function renderCompareCards() {
+      const grid = document.getElementById('compare-grid');
+      const order = ['edt', 'poudre', 'edp'];
+
+      grid.innerHTML = order
+        .map((id) => {
+          const item = PERFUMES[id];
+          const isBest = id === state.bestMatchId;
+          const isActive = id === state.viewingId;
+          return `
+            <div class="compare-card ${isBest ? 'best-match' : ''} ${isActive ? 'active-card' : ''}" data-id="${id}">
+              <span class="match-ribbon">命定首選</span>
+              ${renderBottleSVG(id, 0.48)}
+              <div class="compare-card-title">${item.shortName}</div>
+              <div class="compare-card-sub">${item.persona.split('・')[0]}</div>
+              <div class="compare-card-price">${item.priceFormatted}</div>
+            </div>
+          `;
+        })
+        .join('');
+
+      grid.querySelectorAll('.compare-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const chosenId = card.dataset.id;
+          renderResultView(chosenId);
+          triggerPerfumeMist();
+        });
+      });
+    }
+
+    // ==========================================================================
+    // 9. 試香噴霧粒子特效 (Canvas Mist Simulation)
+    // ==========================================================================
+    let mistParticles = [];
+    let mistAnimId = null;
+
+    function triggerPerfumeMist() {
+      const canvas = document.getElementById('mist-canvas');
+      const stage = canvas.parentElement;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = stage.getBoundingClientRect();
+
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      // 瓶身輕微按壓動畫
+      const holder = document.getElementById('result-bottle-holder');
+      holder.classList.add('spraying');
+      setTimeout(() => holder.classList.remove('spraying'), 260);
+
+      // 香調卡片發光提示
+      const pyramid = document.getElementById('notes-pyramid');
+      pyramid.classList.add('highlight');
+      setTimeout(() => pyramid.classList.remove('highlight'), 1400);
+
+      const activePerfume = PERFUMES[state.viewingId];
+      const originX = rect.width / 2;
+      const originY = rect.height * 0.24;
+
+      // 產生 75 顆細膩香氛微霧粒子
+      for (let i = 0; i < 75; i++) {
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
+        const speed = 1.2 + Math.random() * 3.8;
+        mistParticles.push({
+          x: originX + (Math.random() - 0.5) * 14,
+          y: originY + (Math.random() - 0.5) * 10,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          radius: 1.5 + Math.random() * 4.5,
+          alpha: 0.75 + Math.random() * 0.25,
+          decay: 0.011 + Math.random() * 0.01,
+          color: Math.random() > 0.35 ? activePerfume.liquidColor : '#ffffff'
+        });
+      }
+
+      if (!mistAnimId) {
+        animateMist(ctx, rect.width, rect.height);
+      }
+    }
+
+    function animateMist(ctx, width, height) {
+      ctx.clearRect(0, 0, width, height);
+
+      mistParticles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.96;
+        p.vy *= 0.96;
+        p.radius += 0.08;
+        p.alpha -= p.decay;
+
+        if (p.alpha > 0) {
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+          ctx.restore();
+        }
+      });
+
+      mistParticles = mistParticles.filter((p) => p.alpha > 0);
+
+      if (mistParticles.length > 0) {
+        mistAnimId = requestAnimationFrame(() => animateMist(ctx, width, height));
+      } else {
+        mistAnimId = null;
+        ctx.clearRect(0, 0, width, height);
+      }
+    }
+
+    // ==========================================================================
+    // 10. 虛擬購物袋互動功能
+    // ==========================================================================
+    function addToBag(perfumeId) {
+      const item = PERFUMES[perfumeId];
+      const existing = state.bag.find((entry) => entry.id === perfumeId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.bag.push({ ...item, qty: 1 });
+      }
+      updateBagUI();
+      toggleBagDrawer(true);
+      showToast(`已將「${item.name}」加入購物袋，請填寫聯繫方式完成預約`);
+    }
+
+    function removeFromBag(perfumeId) {
+      state.bag = state.bag.filter((entry) => entry.id !== perfumeId);
+      updateBagUI();
+    }
+
+    function updateBagUI() {
+      const totalCount = state.bag.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = state.bag.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const badge = document.getElementById('bag-count');
+      badge.textContent = totalCount;
+      badge.classList.remove('bump');
+      void badge.offsetWidth;
+      badge.classList.add('bump');
+
+      const listEl = document.getElementById('bag-items-list');
+      if (state.bag.length === 0) {
+        listEl.innerHTML = '<div class="bag-empty">您的購物袋目前尚無香氛作品</div>';
+      } else {
+        listEl.innerHTML = state.bag
+          .map(
+            (item) => `
+            <div class="bag-item">
+              ${renderBottleSVG(item.id, 0.34)}
+              <div class="bag-item-info">
+                <div class="bag-item-name">${item.name}</div>
+                <div class="bag-item-meta">${item.priceFormatted} × ${item.qty}</div>
+              </div>
+              <button type="button" class="remove-item-btn" data-remove="${item.id}">移除</button>
+            </div>
+          `
+          )
+          .join('');
+
+        listEl.querySelectorAll('[data-remove]').forEach((btn) => {
+          btn.addEventListener('click', () => removeFromBag(btn.getAttribute('data-remove')));
+        });
+      }
+
+      document.getElementById('bag-total-price').textContent = `NT$ ${totalPrice.toLocaleString()}`;
+    }
+
+    function toggleBagDrawer(open) {
+      document.getElementById('bag-drawer').classList.toggle('open', open);
+      document.getElementById('bag-backdrop').classList.toggle('open', open);
+    }
+
+    /**
+     * 將購物袋清單與貴賓聯繫表單送出至 Google Apps Script
+     * 關鍵防 CORS 技巧：使用 text/plain 作為 Content-Type，避免觸發瀏覽器 OPTIONS 預檢請求
+     */
+    async function submitBookingToGoogleSheet(event) {
+      event.preventDefault();
+
+      if (state.bag.length === 0) {
+        showToast('請先選擇至少一款 N°19 香氛加入購物袋');
+        return;
+      }
+
+      const nameInput = document.getElementById('guest-name').value.trim();
+      const phoneInput = document.getElementById('guest-phone').value.trim();
+      const emailInput = document.getElementById('guest-email').value.trim();
+      const noteInput = document.getElementById('guest-boutique').value.trim();
+
+      if (!nameInput || !phoneInput) {
+        showToast('請填寫貴賓姓名與聯絡電話');
+        return;
+      }
+
+      const submitBtn = document.getElementById('checkout-demo-btn');
+      const submitBtnText = document.getElementById('submit-btn-text');
+      submitBtn.disabled = true;
+      submitBtnText.textContent = '資料傳送中...';
+
+      // 整理購物袋明細與總金額，與 GAS 欄位精準對應
+      const itemsSummary = state.bag
+        .map((item) => `${item.name} x${item.qty}`)
+        .join('、');
+      const totalAmount = state.bag.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const recommendedName = PERFUMES[state.bestMatchId] ? PERFUMES[state.bestMatchId].name : '';
+
+      const payload = {
+        name: nameInput,
+        phone: phoneInput,
+        email: emailInput,
+        note: noteInput,
+        recommendedPerfume: recommendedName,
+        bagItems: itemsSummary,
+        totalAmount: totalAmount
+      };
+
+      try {
+        // 檢查是否尚未替換範例網址
+        if (GAS_WEB_APP_URL.includes('YOUR_DEPLOYED_SCRIPT_ID')) {
+          await new Promise((resolve) => setTimeout(resolve, 650));
+          showToast('已模擬送出！請記得填入您的 GAS Web App URL 以正式寫入試算表');
+        } else {
+          // 使用 text/plain + no-cors 模式可 100% 避開 Google Apps Script 跨網域 CORS 阻擋
+          await fetch(GAS_WEB_APP_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify(payload)
+          });
+          showToast(`感謝 ${nameInput}，您的 N°19 專屬清單與聯繫資料已成功送出！`);
+        }
+
+        // 清空表單與購物袋狀態
+        document.getElementById('concierge-booking-form').reset();
+        state.bag = [];
+        updateBagUI();
+        toggleBagDrawer(false);
+      } catch (error) {
+        console.error('GAS 提交錯誤:', error);
+        showToast('送出時發生網路異常，請稍後再試');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtnText.textContent = '送出預約與購物袋清單';
+      }
+    }
+
+    // ==========================================================================
+    // 11. 背景浮動晨露微光粒子 (Ambient Canvas)
+    // ==========================================================================
+    function initAmbientCanvas() {
+      const canvas = document.getElementById('ambient-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let particles = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function createParticles() {
+        const count = Math.min(28, Math.floor(window.innerWidth / 45));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.5 + Math.random() * 3.2,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -0.15 - Math.random() * 0.25,
+          alpha: 0.25 + Math.random() * 0.45
+        }));
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) p.y = height + 10;
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(184, 216, 138, ${p.alpha})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('resize', () => {
+        resize();
+        createParticles();
+      });
+
+      resize();
+      createParticles();
+      loop();
+    }
+
+    // ==========================================================================
+    // 12. 事件綁定與啟動
+    // ==========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initAmbientCanvas();
+      initWelcomeTrio();
+
+      document.getElementById('start-quiz-btn').addEventListener('click', startQuiz);
+      document.getElementById('retake-quiz-btn').addEventListener('click', startQuiz);
+      document.getElementById('logo-home-btn').addEventListener('click', () => switchScreen('welcome'));
+
+      document.getElementById('spray-btn').addEventListener('click', triggerPerfumeMist);
+      document.getElementById('add-to-bag-btn').addEventListener('click', () => {
+        addToBag(state.viewingId);
+      });
+
+      document.getElementById('open-bag-btn').addEventListener('click', () => toggleBagDrawer(true));
+      document.getElementById('close-bag-btn').addEventListener('click', () => toggleBagDrawer(false));
+      document.getElementById('bag-backdrop').addEventListener('click', () => toggleBagDrawer(false));
+
+      document.getElementById('concierge-booking-form').addEventListener('submit', submitBookingToGoogleSheet);
+    });
+  </script>
+</body>
+</html>
